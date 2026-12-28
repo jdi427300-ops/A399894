@@ -1,0 +1,11 @@
+0.01 Dual n=11 K=26
+0.24 profiles=221547
+0.39 bins=64 seen=104151 accepted=0
+0.40 bins=128 seen=204123 accepted=0
+0.41 bins=192 seen=303017 accepted=0
+0.43 bins=256 seen=396198 accepted=0
+0.44 bins=320 seen=481078 accepted=0
+0.46 bins=384 seen=603883 accepted=0
+0.47 bins=448 seen=695205 accepted=0
+0.48 bins=512 seen=800151 accepted=0
+0.49 examined=800151 accepted=0

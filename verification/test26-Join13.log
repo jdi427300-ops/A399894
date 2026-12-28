@@ -1,0 +1,12 @@
+0.02 n=11 K=26 slack=0
+0.28 s=0 by singles on other side: [221547, 0, 0]
+0.28 profiles=221547
+0.41 parts=64 checks=103761 legal=0
+0.44 parts=128 checks=209715 legal=0
+0.46 parts=192 checks=296247 legal=0
+0.48 parts=256 checks=402723 legal=0
+0.50 parts=320 checks=502607 legal=0
+0.52 parts=384 checks=615109 legal=0
+0.54 parts=448 checks=708590 legal=0
+0.57 parts=512 checks=799869 legal=0
+0.57 types=33520 matched=20559 tested=799869 passed=0

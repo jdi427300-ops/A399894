@@ -1,0 +1,11 @@
+0.01 n=13 K=30 singleton rows=2 singleton columns=2 isolated>=1
+47.98 profiles=154216773
+60.45 parts=64 checks=175660677 legal=0
+73.55 parts=128 checks=356889237 legal=0
+87.00 parts=192 checks=530475729 legal=0
+103.47 parts=256 checks=704533864 legal=0
+120.39 parts=320 checks=881904030 legal=0
+136.56 parts=384 checks=1058521578 legal=0
+153.67 parts=448 checks=1236802039 legal=0
+171.62 parts=512 checks=1414205354 legal=0
+171.63 types=8217768 matched=7145937 tested=1414205354 passed=0

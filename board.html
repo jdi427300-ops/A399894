@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A399894 · 格点实验室</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f3ed;color:#142f32;font:16px/1.6 "Microsoft YaHei",sans-serif;margin:auto;max-width:1100px;padding:3vw}
+header,nav,main,.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #bdcbc4;padding-bottom:16px}small,.mono{font:600 13px/1.6 Consolas,monospace;letter-spacing:1px}small{color:#146c66}
+h1{font-size:clamp(22px,3.5vw,38px);margin:4px 0 0;letter-spacing:.03em}button{font:inherit;border:1px solid #becdc6;padding:.5em 1em;border-radius:8px;color:inherit;cursor:pointer;background:transparent}button[aria-pressed=true],button:hover{background:#163e40;color:white}button:disabled{opacity:.45;cursor:default}main{align-items:flex-start;gap:4%;margin-top:24px}svg{width:60%;background:#102f34;border-radius:16px}aside{width:36%}h2{font-size:32px;margin:5px 0 0}p{margin:4px 0 14px}section{border-top:1px solid #bdcbc4;padding:18px 0}#detail{min-height:68px;overflow-wrap:anywhere}a{color:#096e65}svg g{cursor:pointer}svg g:hover .hit,svg g:focus .hit{fill:#ffffff28;stroke:#fff8}svg text{font:14px Consolas,monospace;fill:#a8c2bc;text-anchor:middle}#kind{font-size:21px;font-weight:bold;margin:8px 0}.key{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 4px}.note{font-size:14px;color:#48635e}
+@media(max-width:740px){svg,aside{width:100%}aside{margin-top:15px}header{gap:8px}main{margin-top:14px}}
+</style>
+<header><div><small>AI MATH LAB　 /　 A399894</small><h1>格点上的等腰梯形</h1></div><nav id="tabs"></nav></header>
+<main><svg viewBox="0 0 600 600" id="grid" aria-label="选择空位试放一点，或选择两个已有点查看垂直平分线"></svg>
+<aside><small id="tag"></small><h2 id="headline"></h2><p class="note" id="status"></p>
+<section><div><i class="key" style="background:#71d9bc"></i>已有点　<i class="key" style="background:#ff8c54"></i>试放点　<i class="key" style="background:#ffda82"></i>相关点</div>
+<div id="kind" aria-live="polite"></div><div id="detail"></div>
+<div class="switch"><button id="prev">←</button><span class="mono" id="idx"></span><button id="next">→</button><button id="reset">清除</button></div></section>
+<section>点击空位，逐个查看新增的违规四点组。点击两个已有点，可查看它们的垂直平分线。<p class="note">矩形也算等腰梯形。局部无法加点只描述当前布局。全局上界来自另行穷举。</p>
+<a id="points">坐标</a>　<a id="wits">点对证书</a>　<a href="proof.md">证明说明</a></section>
+</aside></main>
+<script>
+const data={"11":[[0,3],[0,7],[1,3],[1,4],[2,3],[2,10],[3,6],[3,9],[3,10],[4,2],[4,9],[5,5],[6,1],[6,2],[6,7],[7,0],[7,4],[8,8],[9,0],[9,1],[9,5],[10,4],[10,8],[10,10]],"12":[[11,8],[7,10],[3,11],[1,2],[9,8],[10,0],[11,9],[4,5],[3,5],[11,10],[2,4],[6,0],[2,2],[2,9],[5,0],[8,8],[1,6],[0,6],[6,4],[9,1],[7,11],[3,9],[0,4],[8,7],[4,7],[10,3],[0,1]],"13":[[0,8],[9,12],[5,10],[7,11],[10,4],[11,2],[6,4],[5,1],[0,9],[4,1],[3,5],[10,6],[8,12],[12,0],[5,11],[1,1],[3,8],[9,10],[8,7],[4,8],[11,6],[0,7],[12,2],[11,12],[1,0],[2,9],[10,0],[12,3],[6,3]]};
+const $=id=>document.getElementById(id),eq=(a,b)=>a[0]===b[0]&&a[1]===b[1],fmt=a=>'('+a.join(', ')+')';
+let n,P,trial,pair=[],bad=[],pos;
+function find(q){
+ const out=[],par=([a,b],[c,d],[e,f],[g,h])=>(a-c)*(f-h)===(b-d)*(e-g);
+ function bases(a,b,c,d){return par(a,b,c,d)&&(a[0]-b[0])*(a[0]+b[0]-c[0]-d[0])+(a[1]-b[1])*(a[1]+b[1]-c[1]-d[1])===0}
+ for(let i=0;i<P.length;i++)for(let j=0;j<i;j++)for(let k=0;k<j;k++){
+  let a=P[i],b=P[j],c=P[k];
+  if(par(q,a,q,b)&&par(q,a,q,c))out.push({line:true,p:[q,a,b,c]});
+  else for(let [x,y,z] of [[a,b,c],[b,c,a],[c,a,b]])if(bases(q,x,y,z)){out.push({p:[q,x,y,z]});break}
+ }return out;
+}
+function pick(q){
+ pos=0;
+ if(P.some(p=>eq(p,q))){bad=[];trial=null;pair=pair.length===1&&!eq(q,pair[0])?[pair[0],q]:[q]}
+ else{trial=q;pair=[];bad=find(q)}
+ draw();
+}
+function select(m){
+ n=m;P=data[n];$('tabs').innerHTML=[11,12,13].map(k=>'<button aria-pressed="'+(k===n)+'" onclick="select('+k+')">'+k+' 阶</button>').join('');
+ $('headline').textContent=n===13?'29 ≤ T(13) ≤ 30':'T('+n+') = '+P.length;
+ $('tag').textContent=P.length+' POINTS / '+(P.length*(P.length-1)/2)+' BISECTORS';
+ $('status').textContent=(n===13?'已排除 31 点，30 点仍待解决。':'计算结果，尚待外部复核。')+(n===11?'构造来自本项目。':'构造来自 Ghosal 等人的论文附件。');
+ $('points').href='grid'+n+'/points.json';$('wits').href='grid'+n+'/witnesses.csv';
+ let q=[Math.floor(n/2),Math.floor(n/2)];while(P.some(a=>eq(a,q)))q[0]--;pick(q);
+}
+function draw(){
+ const s=514/(n-1),pt=([x,y])=>[49+x*s,551-y*s],highlight=bad[pos]?.p||pair;
+ let svg='';
+ const line=(a,b,color,width,dash='')=>svg+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>';
+ for(let i=0;i<n;i++){
+  let [x,y]=pt([i,i]);line([x,37],[x,563],'#335459',1);line([37,y],[575,y],'#335459',1);
+  svg+='<text x="'+x+'" y="587">'+i+'</text><text x="18" y="'+(y+5)+'">'+i+'</text>';
+ }
+ if(bad.length){
+  let [a,b,c,d]=highlight;
+  if(bad[pos].line){let v=highlight.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);line(pt(v[0]),pt(v[3]),'#ffda82',3)}
+  else{
+   if((b[0]-a[0])*(d[0]-c[0])+(b[1]-a[1])*(d[1]-c[1])<0)[c,d]=[d,c];
+   svg+='<polygon points="'+[a,b,d,c].map(pt).join(' ')+'" fill="#ffda821a" stroke="#ffda82" stroke-width="2"/>';
+   line(pt(a),pt(b),'#ffda82',4);line(pt(c),pt(d),'#ffda82',4)
+  }
+  $('kind').textContent='试放 '+fmt(a)+' · '+(bad[pos].line?'四点共线':'等腰梯形');
+  $('detail').textContent='涉及已有点 '+[b,c,d].map(fmt).join('、');
+ }else if(pair.length===2){
+  const [a,b]=pair,[x,y]=pt(a),[u,v]=pt(b),A=2*(b[0]-a[0]),B=2*(b[1]-a[1]),C=b[0]**2+b[1]**2-a[0]**2-a[1]**2;
+  const end=k=>[(x+u)/2+k*(y-v),(y+v)/2+k*(u-x)];
+  line([x,y],[u,v],'#ffda82',2);line(end(-20),end(20),'#f8b287',2,'7 6');
+  $('kind').textContent='垂直平分线';$('detail').textContent=fmt(a)+' 与 '+fmt(b)+'　'+A+'x '+(B<0?'− ':'+ ')+Math.abs(B)+'y = '+C;
+ }else{
+  $('kind').textContent=pair.length?'再选一个已有点':trial?'此处可加点':'选择格点';
+  $('detail').textContent=pair.length?fmt(pair[0]):'';
+ }
+ for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+  let q=[i,j],[x,y]=pt(q),f=trial&&eq(q,trial)?'#ff8c54':highlight.some(p=>eq(p,q))?'#ffda82':P.some(p=>eq(q,p))?'#71d9bc':'#688284';
+  svg+='<g tabindex="0" role="button" aria-label="'+fmt(q)+'" onclick="pick(['+q+'])" onkeydown="if(event.key===\'Enter\')pick(['+q+'])"><circle cx="'+x+'" cy="'+y+'" r="'+(f==='#688284'?2.6:11)+'" fill="'+f+'"/><circle class="hit" cx="'+x+'" cy="'+y+'" r="'+(s*.48)+'" fill="transparent"/></g>';
+ }
+ $('grid').innerHTML=svg;$('idx').textContent=bad.length?(pos+1)+' / '+bad.length:'—';
+ $('prev').disabled=$('next').disabled=bad.length<2;
+}
+$('prev').onclick=()=>{pos=(pos+bad.length-1)%bad.length;draw()};
+$('next').onclick=()=>{pos=(pos+1)%bad.length;draw()};
+$('reset').onclick=()=>{trial=null;bad=[];pair=[];draw()};select(12)
+</script></html>

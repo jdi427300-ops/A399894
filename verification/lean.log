@@ -1,0 +1,3 @@
+'Trapezoids.lower11' depends on axioms: [Lean.ofReduceBool]
+'Trapezoids.lower12' depends on axioms: [Lean.ofReduceBool]
+'Trapezoids.lower13' depends on axioms: [Lean.ofReduceBool]

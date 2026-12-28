@@ -1,0 +1,11 @@
+0.01 Dual n=12 K=28
+23.86 profiles=169659643
+33.91 bins=64 seen=213698907 accepted=0
+43.11 bins=128 seen=428348572 accepted=0
+52.01 bins=192 seen=638666164 accepted=0
+61.13 bins=256 seen=849089067 accepted=0
+70.57 bins=320 seen=1075075521 accepted=0
+79.31 bins=384 seen=1285568908 accepted=0
+89.07 bins=448 seen=1495743692 accepted=0
+104.48 bins=512 seen=1708741553 accepted=0
+104.49 examined=1708741553 accepted=0
