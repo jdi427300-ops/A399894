@@ -1,0 +1,31 @@
+n=12 forbidden=69762 minPairs=0
+pairs=0 even=1 withCenter=0
+evenExample=[]
+pairs=1 even=72 withCenter=0
+evenExample=[0, 143]
+pairs=2 even=2402 withCenter=0
+evenExample=[0, 1, 142, 143]
+pairs=3 even=48844 withCenter=0
+evenExample=[0, 1, 2, 141, 142, 143]
+pairs=4 even=655020 withCenter=0
+evenExample=[0, 1, 2, 14, 129, 141, 142, 143]
+pairs=5 even=5788176 withCenter=0
+evenExample=[0, 1, 2, 14, 15, 128, 129, 141, 142, 143]
+pairs=6 even=32039024 withCenter=0
+evenExample=[0, 1, 2, 14, 15, 16, 127, 128, 129, 141, 142, 143]
+pairs=7 even=101807516 withCenter=0
+evenExample=[0, 1, 2, 14, 15, 16, 28, 115, 127, 128, 129, 141, 142, 143]
+pairs=8 even=165003204 withCenter=0
+evenExample=[0, 1, 2, 14, 15, 16, 28, 29, 114, 115, 127, 128, 129, 141, 142, 143]
+pairs=9 even=117232444 withCenter=0
+evenExample=[0, 1, 2, 14, 15, 16, 28, 29, 45, 98, 114, 115, 127, 128, 129, 141, 142, 143]
+pairs=10 even=29937016 withCenter=0
+evenExample=[0, 1, 2, 14, 15, 16, 28, 29, 45, 51, 92, 98, 114, 115, 127, 128, 129, 141, 142, 143]
+pairs=11 even=2073856 withCenter=0
+evenExample=[0, 1, 2, 14, 15, 16, 28, 29, 47, 60, 68, 75, 83, 96, 114, 115, 127, 128, 129, 141, 142, 143]
+pairs=12 even=23976 withCenter=0
+evenExample=[0, 1, 2, 14, 15, 16, 31, 41, 44, 56, 61, 71, 72, 82, 87, 99, 102, 112, 127, 128, 129, 141, 142, 143]
+pairs=13 even=4 withCenter=0
+evenExample=[0, 4, 8, 16, 32, 33, 35, 40, 41, 54, 57, 60, 61, 82, 83, 86, 89, 102, 103, 108, 110, 111, 127, 135, 139, 143]
+pairs=14 even=0 withCenter=0
+seconds=24.874

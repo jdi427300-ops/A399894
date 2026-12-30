@@ -12,7 +12,25 @@ How many points can we choose from an $n \times n$ grid if no four are collinear
 | 12 × 12 | [27 points](grid12/points.json) | [28](grid12/upper.log) | **T(12) = 27** |
 | 13 × 13 | [29 points](grid13/points.json) | [31](grid13/upper.log) | **29 ≤ T(13) ≤ 30** |
 
-**Status.** These are computational results awaiting external replication. Two matching and geometry implementations agree on the exclusions. They share the profile generator, encoding and partitioning. A reverse enumeration checks the profile counts. Lean checks the three lower-bound witnesses only.
+**Status.** These are computational results awaiting external replication. Two matching and geometry implementations agree on the exclusions. They share the profile generator, encoding and partitioning. A reverse enumeration checks the profile counts. Lean checks individual witnesses. The search exclusions still require external replication.
+
+### Half-turn symmetry on the 13 × 13 grid
+
+**Any 30-point solution has at most nine antipodal pairs** about the board center. The [extension search](next30/grow13-10.log) covered 1,243,219,260 legal sets of ten pairs, allowing arbitrary extra points. Whether 30 points fit remains open here.
+
+Among legal 29-point sets with at least ten pairs, exactly two classes remain up to rotations and reflections. Each has eight images. The 96 incidences with ten selected pairs include 11 choices per layout with eleven pairs, leaving 96 − 11 × 8 = 8 layouts with exactly ten pairs.
+
+| Antipodal pairs | Layout | Coordinates | Lean witness |
+|---:|---|---|---|
+| 11 | [Diagram](next30/points29.svg) | [JSON](next30/points29.json) | [Near13](next30/Near13.lean) |
+| 10 | [Diagram](next30/points29-10.svg) | [JSON](next30/points29-10.json) | [Near13Ten](next30/Near13Ten.lean) |
+
+For fully half-turn invariant sets the maxima are 24, 26 and 28 on grids of side 11, 12 and 13. See the [research note and replication commands (Chinese)](next30/half-turn.md). For a quick check of the geometry, recorded counts and small grids, run the following from the repository root with JDK 21 and Python 3.10+.
+
+~~~text
+javac -d build next30/Half.java next30/Grow.java next30/CheckHalf.java
+python -B next30/check_half.py --small
+~~~
 
 ### Explore the boards
 

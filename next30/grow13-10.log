@@ -1,0 +1,4 @@
+n=13 pairs=10 cores=1243219260 enoughFor29=618646896 nodesUnweighted=849056682
+size=29 incidences=96 example=[0, 1, 2, 15, 18, 21, 29, 31, 46, 47, 51, 58, 64, 67, 89, 100, 104, 110, 117, 121, 131, 134, 138, 147, 150, 153, 166, 167, 168]
+size=30 incidences=0 example=null
+elapsed=957.237

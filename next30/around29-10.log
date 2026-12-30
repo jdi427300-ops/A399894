@@ -1,0 +1,9 @@
+h=0 deletion_sets=1 enough_candidates=0 nodes=0 extensions=0
+h=1 deletion_sets=29 enough_candidates=0 nodes=0 extensions=0
+h=2 deletion_sets=406 enough_candidates=0 nodes=0 extensions=0
+h=3 deletion_sets=3654 enough_candidates=0 nodes=0 extensions=0
+h=4 deletion_sets=23751 enough_candidates=1 nodes=2 extensions=0
+h=5 deletion_sets=118755 enough_candidates=38 nodes=91 extensions=0
+h=6 deletion_sets=475020 enough_candidates=2313 nodes=7608 extensions=0
+h=7 deletion_sets=1560780 enough_candidates=71133 nodes=338355 extensions=0
+h=8 deletion_sets=4292145 enough_candidates=963639 nodes=8612668 extensions=0

@@ -1,0 +1,4 @@
+n=13 forbidden=108738 sha256=87d8ed3cbd3251f70b160738e5f55bf2190e1018983219169a67d455ff98d391
+n=13 pairs=14 representatives=217
+recovered=points.json pairs=3 goal=29
+recovered=points29.json pairs=11 goal=29

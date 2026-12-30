@@ -1,0 +1,41 @@
+n=11 forbidden=43190 minPairs=0
+pairs=0 even=1 withCenter=1
+evenExample=[]
+oddExample=[60]
+pairs=1 even=60 withCenter=60
+evenExample=[0, 120]
+oddExample=[0, 60, 120]
+pairs=2 even=1648 withCenter=1648
+evenExample=[0, 1, 119, 120]
+oddExample=[0, 1, 60, 119, 120]
+pairs=3 even=27184 withCenter=26608
+evenExample=[0, 1, 2, 118, 119, 120]
+oddExample=[0, 1, 2, 60, 118, 119, 120]
+pairs=4 even=289152 withCenter=265932
+evenExample=[0, 1, 2, 13, 107, 118, 119, 120]
+oddExample=[0, 1, 2, 13, 60, 107, 118, 119, 120]
+pairs=5 even=1955068 withCenter=1593072
+evenExample=[0, 1, 2, 13, 14, 106, 107, 118, 119, 120]
+oddExample=[0, 1, 2, 13, 14, 60, 106, 107, 118, 119, 120]
+pairs=6 even=7835404 withCenter=5250636
+evenExample=[0, 1, 2, 13, 14, 15, 105, 106, 107, 118, 119, 120]
+oddExample=[0, 1, 2, 13, 14, 15, 60, 105, 106, 107, 118, 119, 120]
+pairs=7 even=16668116 withCenter=8374148
+evenExample=[0, 1, 2, 13, 14, 15, 26, 94, 105, 106, 107, 118, 119, 120]
+oddExample=[0, 1, 2, 13, 14, 15, 27, 60, 93, 105, 106, 107, 118, 119, 120]
+pairs=8 even=16250172 withCenter=5418944
+evenExample=[0, 1, 2, 13, 14, 15, 26, 27, 93, 94, 105, 106, 107, 118, 119, 120]
+oddExample=[0, 1, 2, 13, 14, 15, 27, 29, 60, 91, 93, 105, 106, 107, 118, 119, 120]
+pairs=9 even=6004480 withCenter=1110336
+evenExample=[0, 1, 2, 13, 14, 15, 26, 27, 41, 79, 93, 94, 105, 106, 107, 118, 119, 120]
+oddExample=[0, 1, 2, 13, 14, 15, 27, 29, 33, 60, 87, 91, 93, 105, 106, 107, 118, 119, 120]
+pairs=10 even=648672 withCenter=48556
+evenExample=[0, 1, 2, 13, 14, 15, 26, 27, 41, 44, 76, 79, 93, 94, 105, 106, 107, 118, 119, 120]
+oddExample=[0, 1, 2, 13, 14, 15, 27, 29, 39, 44, 60, 76, 81, 91, 93, 105, 106, 107, 118, 119, 120]
+pairs=11 even=13532 withCenter=240
+evenExample=[0, 1, 2, 13, 14, 15, 27, 39, 43, 44, 56, 64, 76, 77, 81, 93, 105, 106, 107, 118, 119, 120]
+oddExample=[0, 1, 2, 13, 18, 28, 29, 30, 43, 45, 51, 60, 69, 75, 77, 90, 91, 92, 102, 107, 118, 119, 120]
+pairs=12 even=32 withCenter=0
+evenExample=[0, 1, 4, 13, 16, 26, 29, 32, 34, 40, 45, 57, 63, 75, 80, 86, 88, 91, 94, 104, 107, 116, 119, 120]
+pairs=13 even=0 withCenter=0
+seconds=2.479

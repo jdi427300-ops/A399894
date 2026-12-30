@@ -1,0 +1,16 @@
+n=13 pairs=14 cores=868 enoughFor29=0 nodesUnweighted=0
+size=29 incidences=0 example=null
+size=30 incidences=0 example=null
+elapsed=8.848
+n=13 pairs=13 cores=408400 enoughFor29=1480 nodesUnweighted=617
+size=29 incidences=0 example=null
+size=30 incidences=0 example=null
+elapsed=22.304
+n=13 pairs=12 cores=24358396 enoughFor29=388368 nodesUnweighted=162300
+size=29 incidences=0 example=null
+size=30 incidences=0 example=null
+elapsed=45.701
+n=13 pairs=11 cores=313688380 enoughFor29=37164280 nodesUnweighted=19514448
+size=29 incidences=8 example=[1, 4, 5, 20, 22, 24, 30, 37, 46, 49, 58, 75, 77, 81, 87, 91, 93, 110, 112, 119, 122, 131, 142, 143, 144, 146, 156, 164, 167]
+size=30 incidences=0 example=null
+elapsed=99.912

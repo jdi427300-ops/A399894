@@ -1,0 +1,16 @@
+n=12 pairs=13 cores=4 enoughFor27=0 nodesUnweighted=0
+size=27 incidences=0 example=null
+size=28 incidences=0 example=null
+elapsed=1.446
+n=12 pairs=12 cores=23976 enoughFor27=116 nodesUnweighted=46
+size=27 incidences=0 example=null
+size=28 incidences=0 example=null
+elapsed=3.001
+n=12 pairs=11 cores=2073856 enoughFor27=47748 nodesUnweighted=21176
+size=27 incidences=0 example=null
+size=28 incidences=0 example=null
+elapsed=5.730
+n=12 pairs=10 cores=29937016 enoughFor27=5230964 nodesUnweighted=3161656
+size=27 incidences=0 example=null
+size=28 incidences=0 example=null
+elapsed=14.576

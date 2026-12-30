@@ -1,0 +1,10 @@
+n=11 forbidden=43190 digest OK, 8 classes, 32 layouts OK
+n=12 forbidden=69762 digest OK, 1 classes, 4 layouts OK
+n=13 forbidden=108738 digest OK, 217 classes, 868 layouts OK
+n=13 new witness: 29 points, 406 bisectors, 11 pairs, 8 images, no direct extension
+n=13 second witness: 29 points, 406 bisectors, 10 pairs, 8 images, no direct extension
+n=12 unweighted core counts OK, size=27 exact pair counts {13: 0, 12: 0, 11: 0, 10: 0}
+n=13 unweighted core counts OK, size=29 exact pair counts {14: 0, 13: 0, 12: 0, 11: 8, 10: 8}
+both local exclusion logs match C(29,h) for h=0..8
+n=4 direct vs Grow: 8 incidence counts OK
+n=5 direct vs Grow: 10 incidence counts OK
